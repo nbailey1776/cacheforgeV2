@@ -1,0 +1,73 @@
+# .gitignore for cacheforge_v2
+
+# Environment / secrets
+.env
+
+# Python
+__pycache__/
+_pycache_/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+.Python
+venv/
+env/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Logs and databases
+logs/
+*.log
+*.db
+DB/
+
+# Compiled / object files
+*.o
+*.obj
+*.so
+*.dll
+*.exe
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+
+# Git submodules (keep submodule entry but ignore nested repo files if any)
+.gitmodules
+
+# Project-specific: ignore generated outputs, traces, and large JSON result directories
+src/**/out/
+src/**/json/
+src/**/out/**/*
+src/**/json/**/*
+
+# Large traces and archives
+*.trace
+*.trace.gz
+*.trace.gz.txt
+*.gz
+
+# Temporary files
+*.tmp
+*.swp
+
+# Mac/Windows metadata
+.DS_Store
+Thumbs.db
