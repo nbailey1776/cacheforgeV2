@@ -1,0 +1,130 @@
+
+*** ChampSim Multicore Out-of-Order Simulator ***
+
+Warmup Instructions: 1000000
+Simulation Instructions: 100000000
+Configuration: 2
+Number of CPUs: 1
+LLC sets: 2048
+LLC ways: 16
+Off-chip DRAM Channels: 1 Width: 64-bit Data Rate: 1600 MT/s
+
+CPU 0 runs ../ChampSim_CRC2/traces_gz/gamess_196B.trace.gz
+CPU 0 L1D next line prefetcher
+CPU 0 L2C IP-based stride prefetcher
+Heartbeat CPU 0 instructions: 1000003 cycles: 466840 heartbeat IPC: 2.14207 cumulative IPC: 2.14207 (Simulation time: 0 hr 0 min 13 sec) 
+
+Warmup complete CPU 0 instructions: 1000003 cycles: 466840 (Simulation time: 0 hr 0 min 13 sec) 
+
+Heartbeat CPU 0 instructions: 2000001 cycles: 1482387 heartbeat IPC: 0.984689 cumulative IPC: 0.984689 (Simulation time: 0 hr 0 min 22 sec) 
+Heartbeat CPU 0 instructions: 3000001 cycles: 2455664 heartbeat IPC: 1.02746 cumulative IPC: 1.00562 (Simulation time: 0 hr 0 min 34 sec) 
+Heartbeat CPU 0 instructions: 4000000 cycles: 3437987 heartbeat IPC: 1.01799 cumulative IPC: 1.00971 (Simulation time: 0 hr 0 min 46 sec) 
+Heartbeat CPU 0 instructions: 5000000 cycles: 4421238 heartbeat IPC: 1.01703 cumulative IPC: 1.01153 (Simulation time: 0 hr 0 min 59 sec) 
+Heartbeat CPU 0 instructions: 6000001 cycles: 5400508 heartbeat IPC: 1.02117 cumulative IPC: 1.01344 (Simulation time: 0 hr 1 min 8 sec) 
+Heartbeat CPU 0 instructions: 7000001 cycles: 6382122 heartbeat IPC: 1.01873 cumulative IPC: 1.01432 (Simulation time: 0 hr 1 min 15 sec) 
+Heartbeat CPU 0 instructions: 8000000 cycles: 7339032 heartbeat IPC: 1.04503 cumulative IPC: 1.0186 (Simulation time: 0 hr 1 min 25 sec) 
+Heartbeat CPU 0 instructions: 9000003 cycles: 8306058 heartbeat IPC: 1.0341 cumulative IPC: 1.02051 (Simulation time: 0 hr 1 min 36 sec) 
+Heartbeat CPU 0 instructions: 10000003 cycles: 9275360 heartbeat IPC: 1.03167 cumulative IPC: 1.02174 (Simulation time: 0 hr 1 min 44 sec) 
+Heartbeat CPU 0 instructions: 11000000 cycles: 10242239 heartbeat IPC: 1.03425 cumulative IPC: 1.02298 (Simulation time: 0 hr 1 min 52 sec) 
+Heartbeat CPU 0 instructions: 12000000 cycles: 11330242 heartbeat IPC: 0.919115 cumulative IPC: 1.01257 (Simulation time: 0 hr 2 min 1 sec) 
+Heartbeat CPU 0 instructions: 13000000 cycles: 12526684 heartbeat IPC: 0.835811 cumulative IPC: 0.995037 (Simulation time: 0 hr 2 min 14 sec) 
+Heartbeat CPU 0 instructions: 14000000 cycles: 13747265 heartbeat IPC: 0.819282 cumulative IPC: 0.978884 (Simulation time: 0 hr 2 min 26 sec) 
+Heartbeat CPU 0 instructions: 15000002 cycles: 14907768 heartbeat IPC: 0.861697 cumulative IPC: 0.969467 (Simulation time: 0 hr 2 min 39 sec) 
+Heartbeat CPU 0 instructions: 16000000 cycles: 16062239 heartbeat IPC: 0.866196 cumulative IPC: 0.961822 (Simulation time: 0 hr 2 min 48 sec) 
+Heartbeat CPU 0 instructions: 17000000 cycles: 17246715 heartbeat IPC: 0.844255 cumulative IPC: 0.953523 (Simulation time: 0 hr 3 min 0 sec) 
+Heartbeat CPU 0 instructions: 18000001 cycles: 18421456 heartbeat IPC: 0.851252 cumulative IPC: 0.946832 (Simulation time: 0 hr 3 min 13 sec) 
+Heartbeat CPU 0 instructions: 19000002 cycles: 19581713 heartbeat IPC: 0.861879 cumulative IPC: 0.941675 (Simulation time: 0 hr 3 min 23 sec) 
+Heartbeat CPU 0 instructions: 20000000 cycles: 20761701 heartbeat IPC: 0.847465 cumulative IPC: 0.936197 (Simulation time: 0 hr 3 min 36 sec) 
+Heartbeat CPU 0 instructions: 21000001 cycles: 21828166 heartbeat IPC: 0.937678 cumulative IPC: 0.936271 (Simulation time: 0 hr 3 min 45 sec) 
+Heartbeat CPU 0 instructions: 22000001 cycles: 23105133 heartbeat IPC: 0.783106 cumulative IPC: 0.927632 (Simulation time: 0 hr 3 min 56 sec) 
+Heartbeat CPU 0 instructions: 23000001 cycles: 24318647 heartbeat IPC: 0.824053 cumulative IPC: 0.922362 (Simulation time: 0 hr 4 min 7 sec) 
+Heartbeat CPU 0 instructions: 24000000 cycles: 25419627 heartbeat IPC: 0.908281 cumulative IPC: 0.921741 (Simulation time: 0 hr 4 min 18 sec) 
+Heartbeat CPU 0 instructions: 25000001 cycles: 26536840 heartbeat IPC: 0.895085 cumulative IPC: 0.920598 (Simulation time: 0 hr 4 min 27 sec) 
+Heartbeat CPU 0 instructions: 26000003 cycles: 27660094 heartbeat IPC: 0.890272 cumulative IPC: 0.919346 (Simulation time: 0 hr 4 min 34 sec) 
+Heartbeat CPU 0 instructions: 27000000 cycles: 28761239 heartbeat IPC: 0.908143 cumulative IPC: 0.91891 (Simulation time: 0 hr 4 min 43 sec) 
+Heartbeat CPU 0 instructions: 28000000 cycles: 29962540 heartbeat IPC: 0.832431 cumulative IPC: 0.915388 (Simulation time: 0 hr 4 min 52 sec) 
+Heartbeat CPU 0 instructions: 29000001 cycles: 31245271 heartbeat IPC: 0.779587 cumulative IPC: 0.909728 (Simulation time: 0 hr 5 min 3 sec) 
+Heartbeat CPU 0 instructions: 30000001 cycles: 32523807 heartbeat IPC: 0.782145 cumulative IPC: 0.904639 (Simulation time: 0 hr 5 min 12 sec) 
+Heartbeat CPU 0 instructions: 31000001 cycles: 33658259 heartbeat IPC: 0.881483 cumulative IPC: 0.903848 (Simulation time: 0 hr 5 min 19 sec) 
+Heartbeat CPU 0 instructions: 32000000 cycles: 34765828 heartbeat IPC: 0.902877 cumulative IPC: 0.903817 (Simulation time: 0 hr 5 min 30 sec) 
+Heartbeat CPU 0 instructions: 33000000 cycles: 35872362 heartbeat IPC: 0.903723 cumulative IPC: 0.903814 (Simulation time: 0 hr 5 min 42 sec) 
+Heartbeat CPU 0 instructions: 34000001 cycles: 37040497 heartbeat IPC: 0.856066 cumulative IPC: 0.902289 (Simulation time: 0 hr 5 min 52 sec) 
+Heartbeat CPU 0 instructions: 35000000 cycles: 38242911 heartbeat IPC: 0.831659 cumulative IPC: 0.900041 (Simulation time: 0 hr 6 min 1 sec) 
+Heartbeat CPU 0 instructions: 36000000 cycles: 39476684 heartbeat IPC: 0.810522 cumulative IPC: 0.897209 (Simulation time: 0 hr 6 min 10 sec) 
+Heartbeat CPU 0 instructions: 37000000 cycles: 40601467 heartbeat IPC: 0.88906 cumulative IPC: 0.896981 (Simulation time: 0 hr 6 min 24 sec) 
+Heartbeat CPU 0 instructions: 38000000 cycles: 41711034 heartbeat IPC: 0.901252 cumulative IPC: 0.897096 (Simulation time: 0 hr 6 min 33 sec) 
+Heartbeat CPU 0 instructions: 39000001 cycles: 42814234 heartbeat IPC: 0.906455 cumulative IPC: 0.89734 (Simulation time: 0 hr 6 min 40 sec) 
+Heartbeat CPU 0 instructions: 40000000 cycles: 43921933 heartbeat IPC: 0.902771 cumulative IPC: 0.897478 (Simulation time: 0 hr 6 min 47 sec) 
+Heartbeat CPU 0 instructions: 41000000 cycles: 45080600 heartbeat IPC: 0.863061 cumulative IPC: 0.896584 (Simulation time: 0 hr 6 min 57 sec) 
+Heartbeat CPU 0 instructions: 42000000 cycles: 46424277 heartbeat IPC: 0.744226 cumulative IPC: 0.89213 (Simulation time: 0 hr 7 min 5 sec) 
+Heartbeat CPU 0 instructions: 43000000 cycles: 47604489 heartbeat IPC: 0.847305 cumulative IPC: 0.891007 (Simulation time: 0 hr 7 min 14 sec) 
+Heartbeat CPU 0 instructions: 44000000 cycles: 48815755 heartbeat IPC: 0.825583 cumulative IPC: 0.889368 (Simulation time: 0 hr 7 min 26 sec) 
+Heartbeat CPU 0 instructions: 45000001 cycles: 49989022 heartbeat IPC: 0.852322 cumulative IPC: 0.888491 (Simulation time: 0 hr 7 min 36 sec) 
+Heartbeat CPU 0 instructions: 46000000 cycles: 51178043 heartbeat IPC: 0.841027 cumulative IPC: 0.887378 (Simulation time: 0 hr 7 min 46 sec) 
+Heartbeat CPU 0 instructions: 47000000 cycles: 52391116 heartbeat IPC: 0.824353 cumulative IPC: 0.885905 (Simulation time: 0 hr 7 min 55 sec) 
+Heartbeat CPU 0 instructions: 48000000 cycles: 53533995 heartbeat IPC: 0.874983 cumulative IPC: 0.88567 (Simulation time: 0 hr 8 min 6 sec) 
+Heartbeat CPU 0 instructions: 49000001 cycles: 54794393 heartbeat IPC: 0.793401 cumulative IPC: 0.88353 (Simulation time: 0 hr 8 min 20 sec) 
+Heartbeat CPU 0 instructions: 50000003 cycles: 55923879 heartbeat IPC: 0.88536 cumulative IPC: 0.883567 (Simulation time: 0 hr 8 min 28 sec) 
+Heartbeat CPU 0 instructions: 51000003 cycles: 57056019 heartbeat IPC: 0.883283 cumulative IPC: 0.883561 (Simulation time: 0 hr 8 min 41 sec) 
+Heartbeat CPU 0 instructions: 52000000 cycles: 58192267 heartbeat IPC: 0.880087 cumulative IPC: 0.883493 (Simulation time: 0 hr 8 min 51 sec) 
+Heartbeat CPU 0 instructions: 53000001 cycles: 59478669 heartbeat IPC: 0.777363 cumulative IPC: 0.881179 (Simulation time: 0 hr 8 min 58 sec) 
+Heartbeat CPU 0 instructions: 54000000 cycles: 60701253 heartbeat IPC: 0.817939 cumulative IPC: 0.879896 (Simulation time: 0 hr 9 min 10 sec) 
+Heartbeat CPU 0 instructions: 55000003 cycles: 61822120 heartbeat IPC: 0.892169 cumulative IPC: 0.88012 (Simulation time: 0 hr 9 min 21 sec) 
+Heartbeat CPU 0 instructions: 56000000 cycles: 62972696 heartbeat IPC: 0.869127 cumulative IPC: 0.879918 (Simulation time: 0 hr 9 min 29 sec) 
+Heartbeat CPU 0 instructions: 57000000 cycles: 64181911 heartbeat IPC: 0.826983 cumulative IPC: 0.878913 (Simulation time: 0 hr 9 min 41 sec) 
+Heartbeat CPU 0 instructions: 58000003 cycles: 65337956 heartbeat IPC: 0.865021 cumulative IPC: 0.878665 (Simulation time: 0 hr 9 min 52 sec) 
+Heartbeat CPU 0 instructions: 59000002 cycles: 66442077 heartbeat IPC: 0.905697 cumulative IPC: 0.879118 (Simulation time: 0 hr 10 min 3 sec) 
+Heartbeat CPU 0 instructions: 60000000 cycles: 67689058 heartbeat IPC: 0.801935 cumulative IPC: 0.877686 (Simulation time: 0 hr 10 min 15 sec) 
+Heartbeat CPU 0 instructions: 61000002 cycles: 68990092 heartbeat IPC: 0.768621 cumulative IPC: 0.875615 (Simulation time: 0 hr 10 min 25 sec) 
+Heartbeat CPU 0 instructions: 62000002 cycles: 70206511 heartbeat IPC: 0.822085 cumulative IPC: 0.874681 (Simulation time: 0 hr 10 min 37 sec) 
+Heartbeat CPU 0 instructions: 63000001 cycles: 71396219 heartbeat IPC: 0.840542 cumulative IPC: 0.874109 (Simulation time: 0 hr 10 min 46 sec) 
+Heartbeat CPU 0 instructions: 64000000 cycles: 72605175 heartbeat IPC: 0.827159 cumulative IPC: 0.873322 (Simulation time: 0 hr 10 min 53 sec) 
+Heartbeat CPU 0 instructions: 65000003 cycles: 73761877 heartbeat IPC: 0.864529 cumulative IPC: 0.873183 (Simulation time: 0 hr 11 min 1 sec) 
+Heartbeat CPU 0 instructions: 66000002 cycles: 74913156 heartbeat IPC: 0.868598 cumulative IPC: 0.873112 (Simulation time: 0 hr 11 min 12 sec) 
+Heartbeat CPU 0 instructions: 67000002 cycles: 76162700 heartbeat IPC: 0.800292 cumulative IPC: 0.87191 (Simulation time: 0 hr 11 min 23 sec) 
+Heartbeat CPU 0 instructions: 68000000 cycles: 77329646 heartbeat IPC: 0.856936 cumulative IPC: 0.871683 (Simulation time: 0 hr 11 min 31 sec) 
+Heartbeat CPU 0 instructions: 69000003 cycles: 78457751 heartbeat IPC: 0.886445 cumulative IPC: 0.871896 (Simulation time: 0 hr 11 min 42 sec) 
+Heartbeat CPU 0 instructions: 70000003 cycles: 79572905 heartbeat IPC: 0.896737 cumulative IPC: 0.872247 (Simulation time: 0 hr 11 min 49 sec) 
+Heartbeat CPU 0 instructions: 71000003 cycles: 80803762 heartbeat IPC: 0.812442 cumulative IPC: 0.87133 (Simulation time: 0 hr 11 min 58 sec) 
+Heartbeat CPU 0 instructions: 72000000 cycles: 82075573 heartbeat IPC: 0.786278 cumulative IPC: 0.870005 (Simulation time: 0 hr 12 min 9 sec) 
+Heartbeat CPU 0 instructions: 73000003 cycles: 83263549 heartbeat IPC: 0.84177 cumulative IPC: 0.8696 (Simulation time: 0 hr 12 min 22 sec) 
+Heartbeat CPU 0 instructions: 74000000 cycles: 84372832 heartbeat IPC: 0.90148 cumulative IPC: 0.870021 (Simulation time: 0 hr 12 min 34 sec) 
+Heartbeat CPU 0 instructions: 75000003 cycles: 85520086 heartbeat IPC: 0.871649 cumulative IPC: 0.870043 (Simulation time: 0 hr 12 min 41 sec) 
+Heartbeat CPU 0 instructions: 76000000 cycles: 86746002 heartbeat IPC: 0.815714 cumulative IPC: 0.869271 (Simulation time: 0 hr 12 min 51 sec) 
+Heartbeat CPU 0 instructions: 77000003 cycles: 87862664 heartbeat IPC: 0.895529 cumulative IPC: 0.869607 (Simulation time: 0 hr 13 min 1 sec) 
+Heartbeat CPU 0 instructions: 78000001 cycles: 88998219 heartbeat IPC: 0.880625 cumulative IPC: 0.869748 (Simulation time: 0 hr 13 min 10 sec) 
+Heartbeat CPU 0 instructions: 79000000 cycles: 90310903 heartbeat IPC: 0.761797 cumulative IPC: 0.868171 (Simulation time: 0 hr 13 min 16 sec) 
+Heartbeat CPU 0 instructions: 80000000 cycles: 91572415 heartbeat IPC: 0.7927 cumulative IPC: 0.867126 (Simulation time: 0 hr 13 min 27 sec) 
+Heartbeat CPU 0 instructions: 81000000 cycles: 92804858 heartbeat IPC: 0.811397 cumulative IPC: 0.866382 (Simulation time: 0 hr 13 min 39 sec) 
+Heartbeat CPU 0 instructions: 82000000 cycles: 93987153 heartbeat IPC: 0.845813 cumulative IPC: 0.866122 (Simulation time: 0 hr 13 min 49 sec) 
+Heartbeat CPU 0 instructions: 83000001 cycles: 95182385 heartbeat IPC: 0.836658 cumulative IPC: 0.86575 (Simulation time: 0 hr 13 min 59 sec) 
+Heartbeat CPU 0 instructions: 84000000 cycles: 96351845 heartbeat IPC: 0.855095 cumulative IPC: 0.86562 (Simulation time: 0 hr 14 min 10 sec) 
+Heartbeat CPU 0 instructions: 85000003 cycles: 97561034 heartbeat IPC: 0.827003 cumulative IPC: 0.865139 (Simulation time: 0 hr 14 min 21 sec) 
+Heartbeat CPU 0 instructions: 86000003 cycles: 98702544 heartbeat IPC: 0.876033 cumulative IPC: 0.865266 (Simulation time: 0 hr 14 min 27 sec) 
+Heartbeat CPU 0 instructions: 87000001 cycles: 99976533 heartbeat IPC: 0.784935 cumulative IPC: 0.864237 (Simulation time: 0 hr 14 min 40 sec) 
+Heartbeat CPU 0 instructions: 88000000 cycles: 101132504 heartbeat IPC: 0.865073 cumulative IPC: 0.864247 (Simulation time: 0 hr 14 min 49 sec) 
+Heartbeat CPU 0 instructions: 89000002 cycles: 102266497 heartbeat IPC: 0.881841 cumulative IPC: 0.864443 (Simulation time: 0 hr 14 min 59 sec) 
+Heartbeat CPU 0 instructions: 90000003 cycles: 103408636 heartbeat IPC: 0.875551 cumulative IPC: 0.864566 (Simulation time: 0 hr 15 min 7 sec) 
+Heartbeat CPU 0 instructions: 91000002 cycles: 104525822 heartbeat IPC: 0.895105 cumulative IPC: 0.864894 (Simulation time: 0 hr 15 min 15 sec) 
+Heartbeat CPU 0 instructions: 92000000 cycles: 105829356 heartbeat IPC: 0.767144 cumulative IPC: 0.863685 (Simulation time: 0 hr 15 min 25 sec) 
+Heartbeat CPU 0 instructions: 93000000 cycles: 107093274 heartbeat IPC: 0.791191 cumulative IPC: 0.862825 (Simulation time: 0 hr 15 min 36 sec) 
+Heartbeat CPU 0 instructions: 94000002 cycles: 108290425 heartbeat IPC: 0.835318 cumulative IPC: 0.86252 (Simulation time: 0 hr 15 min 47 sec) 
+Heartbeat CPU 0 instructions: 95000000 cycles: 109409798 heartbeat IPC: 0.893355 cumulative IPC: 0.862837 (Simulation time: 0 hr 15 min 55 sec) 
+Heartbeat CPU 0 instructions: 96000000 cycles: 110543659 heartbeat IPC: 0.881942 cumulative IPC: 0.863034 (Simulation time: 0 hr 16 min 3 sec) 
+Heartbeat CPU 0 instructions: 97000002 cycles: 111754252 heartbeat IPC: 0.826043 cumulative IPC: 0.862631 (Simulation time: 0 hr 16 min 15 sec) 
+Heartbeat CPU 0 instructions: 98000001 cycles: 112932631 heartbeat IPC: 0.848623 cumulative IPC: 0.862484 (Simulation time: 0 hr 16 min 26 sec) 
+Heartbeat CPU 0 instructions: 99000001 cycles: 114052166 heartbeat IPC: 0.893228 cumulative IPC: 0.862787 (Simulation time: 0 hr 16 min 37 sec) 
+Heartbeat CPU 0 instructions: 100000000 cycles: 115302396 heartbeat IPC: 0.799852 cumulative IPC: 0.862102 (Simulation time: 0 hr 16 min 46 sec) 
+Heartbeat CPU 0 instructions: 101000000 cycles: 116597362 heartbeat IPC: 0.772221 cumulative IPC: 0.8611 (Simulation time: 0 hr 16 min 58 sec) 
+Finished CPU 0 instructions: 100000000 cycles: 116130523 cummulative IPC: 0.8611 (Simulation time: 0 hr 16 min 58 sec) 
+
+ChampSim completed all CPUs
+
+Region of Interest Statistics
+
+CPU 0 cummulative IPC: 0.8611 instructions: 100000000 cycles: 116130523
+LLC TOTAL     ACCESS:      23022  HIT:      15113  MISS:       7909
+LLC LOAD      ACCESS:      10776  HIT:       8913  MISS:       1863
+LLC RFO       ACCESS:        851  HIT:        721  MISS:        130
+LLC PREFETCH  ACCESS:       8537  HIT:       3296  MISS:       5241
+LLC WRITEBACK ACCESS:       2858  HIT:       2183  MISS:        675

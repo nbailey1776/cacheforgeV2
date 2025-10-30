@@ -1,0 +1,333 @@
+{
+  "meta": {
+    "os": "Linux 3.13.11 generic x86_64 GNU/Linux",
+    "bbv_tool": "Valgrind exp-bbv 3.11.0",
+    "simpoint_version": "3.2",
+    "hardware_prefetchers": "disabled",
+    "cpu_summary": "Intel Xeon E5-2420 @ 1.90GHz (6 cores, 12 threads), 15MB LLC"
+  },
+  "workloads": {
+    "perlbench": {
+      "description": "Perl interpreter running a spam filter workload. Dominated by dynamic typing, hash tables, regex engine, and string processing. Heavy small-object allocation and reference counting; frequent hash/dictionary lookups cause pointer chasing, cache misses, and DTLB activity. Control flow is highly indirect (virtual calls, opcode dispatch) with many unpredictable branches from regex matching and conditionals. Large instruction footprint across interpreter paths. Excellent stress for branch prediction, BTB, and cache/TLB behavior on pointer-heavy code.",
+      "simpoints": [
+        { "weight": 0.536765, "index": 53, "trace": "/share/csc491006f25/traces_gz/perlbench_53B.trace.gz" },
+        { "weight": 0.404412, "index": 135, "trace": "/share/csc491006f25/traces_gz/perlbench_135B.trace.gz" },
+        { "weight": 0.0220588, "index": 1 },
+        { "weight": 0.0220588, "index": 105, "trace": "/share/csc491006f25/traces_gz/perlbench_105B.trace.gz" },
+        { "weight": 0.0147059, "index": 2 }
+      ]
+    },
+    "bzip2": {
+      "description": "Block-sorting compression using Burrows–Wheeler transform, move-to-front, run-length, and Huffman coding. Tight integer loops over large arrays; mostly streaming/strided with high spatial locality and modest temporal reuse within blocks. Branches are largely predictable; bit-level packing/unpacking common. Bandwidth-sensitive and prefetch-friendly with clear phase changes between BWT, MTF, and Huffman.",
+      "simpoints": [
+        { "weight": 0.334184, "index": 183, "trace": "/share/csc491006f25/traces_gz/bzip2_183B.trace.gz" },
+        { "weight": 0.211735, "index": 281, "trace": "/share/csc491006f25/traces_gz/bzip2_281B.trace.gz" },
+        { "weight": 0.19898, "index": 259, "trace": "/share/csc491006f25/traces_gz/bzip2_259B.trace.gz" },
+        { "weight": 0.142857, "index": 227 },
+        { "weight": 0.0969388, "index": 17 },
+        { "weight": 0.0153061, "index": 267 }
+      ]
+    },
+    "gcc": {
+      "description": "Production C compiler building 166.i. Pointer-rich IR (trees/CFG) with frequent traversals of graphs, symbol tables, and hash maps. Deep, data-dependent control flow with many small unpredictable branches and indirect calls. Memory access is irregular with poor spatial locality and moderate temporal reuse of hot metadata. Significant I-cache pressure across compiler passes; strong phase behavior (parsing, optimization, register allocation, code generation).",
+      "simpoints": [
+        { "weight": 0.323077, "index": 13, "trace": "/share/csc491006f25/traces_gz/gcc_13B.trace.gz" },
+        { "weight": 0.153846, "index": 39, "trace": "/share/csc491006f25/traces_gz/gcc_39B.trace.gz" },
+        { "weight": 0.138462, "index": 56, "trace": "/share/csc491006f25/traces_gz/gcc_56B.trace.gz" },
+        { "weight": 0.138462, "index": 22 },
+        { "weight": 0.0923077, "index": 26 },
+        { "weight": 0.0923077, "index": 30 },
+        { "weight": 0.0307692, "index": 2 },
+        { "weight": 0.0307692, "index": 3 }
+      ]
+    },
+    "bwaves": {
+      "description": "CFD mini-app solving PDEs with long, regular loop nests over multi-dimensional grids. Streaming/strided accesses with excellent spatial locality and little temporal reuse beyond stencil neighborhoods. Minimal, predictable branching; high FP throughput and heavy memory bandwidth demand. Prefetchers are effective; replacement policies must avoid pollution under long streams.",
+      "simpoints": [
+        { "weight": 0.337187, "index": 1861, "trace": "/share/csc491006f25/traces_gz/bwaves_1861B.trace.gz" },
+        { "weight": 0.262524, "index": 1609, "trace": "/share/csc491006f25/traces_gz/bwaves_1609B.trace.gz" },
+        { "weight": 0.157996, "index": 98, "trace": "/share/csc491006f25/traces_gz/bwaves_98B.trace.gz" },
+        { "weight": 0.0799615, "index": 1258 },
+        { "weight": 0.0472062, "index": 1067 },
+        { "weight": 0.0409441, "index": 370 },
+        { "weight": 0.0390173, "index": 528 },
+        { "weight": 0.0351638, "index": 1896 }
+      ]
+    },
+    "gamess": {
+      "description": "Quantum chemistry with double-precision FP. Mix of dense linear algebra (BLAS-like) and irregular integral evaluation loops. Phases alternate between compute-bound matrix ops and memory-bound integral list processing. Branching is moderate; locality ranges from good (dense tiles) to sparse (list traversals). Good test of replacement responsiveness to phase changes.",
+      "simpoints": [
+        { "weight": 0.31694, "index": 316, "trace": "/share/csc491006f25/traces_gz/gamess_316B.trace.gz" },
+        { "weight": 0.224044, "index": 196, "trace": "/share/csc491006f25/traces_gz/gamess_196B.trace.gz" },
+        { "weight": 0.166667, "index": 247, "trace": "/share/csc491006f25/traces_gz/gamess_247B.trace.gz" },
+        { "weight": 0.136612, "index": 261 },
+        { "weight": 0.079235, "index": 100 },
+        { "weight": 0.0710383, "index": 341 },
+        { "weight": 0.00546448, "index": 0 }
+      ]
+    },
+    "mcf": {
+      "description": "Minimum Cost Flow solver using network simplex. Pointer chasing, deep data dependencies, and highly irregular sparse memory accesses. Poor cache locality and low IPC due to frequent long-latency misses. Classical memory-bound workload that is harsh on recency/frequency-based replacement; access patterns are hard to predict and favor adaptive or learned policies.",
+      "simpoints": [
+        { "weight": 0.329897, "index": 46, "trace": "/share/csc491006f25/traces_gz/mcf_46B.trace.gz" },
+        { "weight": 0.175258, "index": 250, "trace": "/share/csc491006f25/traces_gz/mcf_250B.trace.gz" },
+        { "weight": 0.154639, "index": 158, "trace": "/share/csc491006f25/traces_gz/mcf_158B.trace.gz" },
+        { "weight": 0.147766, "index": 186 },
+        { "weight": 0.113402, "index": 18 },
+        { "weight": 0.04811, "index": 219 },
+        { "weight": 0.0171821, "index": 235 },
+        { "weight": 0.0137457, "index": 270 }
+      ]
+    },
+    "milc": {
+      "description": "Quantum Chromodynamics (QCD) on 4D lattices. Extensive FP in nested loops, combining regular stencil-like sweeps with intermittent pointer dereferencing and indirect indexing. Phases of high spatial reuse alternate with irregular segments, leading to inconsistent locality. Strong candidate for evaluating policy responsiveness to phase changes.",
+      "simpoints": [
+        { "weight": 0.240631, "index": 360, "trace": "/share/csc491006f25/traces_gz/milc_360B.trace.gz" },
+        { "weight": 0.206114, "index": 744, "trace": "/share/csc491006f25/traces_gz/milc_744B.trace.gz" },
+        { "weight": 0.197239, "index": 409, "trace": "/share/csc491006f25/traces_gz/milc_409B.trace.gz" },
+        { "weight": 0.129191, "index": 599 },
+        { "weight": 0.12426, "index": 88 },
+        { "weight": 0.0769231, "index": 545 },
+        { "weight": 0.0157791, "index": 714 },
+        { "weight": 0.00986193, "index": 243 }
+      ]
+    },
+    "gromacs": {
+      "description": "Molecular dynamics with non-bonded interactions. Inner loops iterate over neighbor lists with gather/scatter access to particle coordinates and forces. FP SIMD-friendly kernels; spatial locality around particle blocks but irregular global accesses from neighbor indices and periodic rebuilds. Low branch entropy in hot loops; sensitive to cache/TLB behavior for neighbor structures.",
+      "simpoints": [
+        { "weight": 0.75, "index": 1, "trace": "/share/csc491006f25/traces_gz/gromacs_1B.trace.gz" },
+        { "weight": 0.25, "index": 0, "trace": "/share/csc491006f25/traces_gz/gromacs_0B.trace.gz" }
+      ]
+    },
+    "cactusADM": {
+      "description": "Numerical relativity on the Cactus framework (ADM equations). Mostly structured-grid stencil computations over large 3D arrays with ghost zones. High FP throughput, regular strides, strong spatial locality and limited temporal reuse. Framework phases and I/O introduce occasional irregular control. Memory bandwidth bound and prefetch-friendly.",
+      "simpoints": [
+        { "weight": 0.515756, "index": 734, "trace": "/share/csc491006f25/traces_gz/cactusADM_734B.trace.gz" },
+        { "weight": 0.353698, "index": 1495, "trace": "/share/csc491006f25/traces_gz/cactusADM_1495B.trace.gz" },
+        { "weight": 0.0643087, "index": 1039, "trace": "/share/csc491006f25/traces_gz/cactusADM_1039B.trace.gz" },
+        { "weight": 0.0636656, "index": 669 },
+        { "weight": 0.00192926, "index": 1291 },
+        { "weight": 0.000643087, "index": 0 }
+      ]
+    },
+    "leslie3d": {
+      "description": "CFD solver with 3D stencil updates. Predictable loop nests, regular strides, high spatial locality, limited temporal reuse. Very low branch entropy; strong vectorization opportunities. Bandwidth intensive; stresses cache replacement under streaming traffic.",
+      "simpoints": [
+        { "weight": 0.191894, "index": 1116, "trace": "/share/csc491006f25/traces_gz/leslie3d_1116B.trace.gz" },
+        { "weight": 0.163772, "index": 94, "trace": "/share/csc491006f25/traces_gz/leslie3d_94B.trace.gz" },
+        { "weight": 0.142266, "index": 1186, "trace": "/share/csc491006f25/traces_gz/leslie3d_1186B.trace.gz" },
+        { "weight": 0.119107, "index": 588 },
+        { "weight": 0.11249, "index": 827 },
+        { "weight": 0.105873, "index": 182 },
+        { "weight": 0.0934657, "index": 896 },
+        { "weight": 0.0711332, "index": 87 }
+      ]
+    },
+    "namd": {
+      "description": "Molecular dynamics using Charm++/message-driven decomposition. In single-thread traces, shows force computations over patches with neighbor lists. Semi-regular access within patches but irregular across neighbor indices; mixed gather/scatter to coordinates and forces. FP-heavy kernels; moderate branching from cutoffs/exclusions. Sensitive to cache hierarchy and TLB due to large working set.",
+      "simpoints": [
+        { "weight": 0.181818, "index": 400, "trace": "/share/csc491006f25/traces_gz/namd_400B.trace.gz" },
+        { "weight": 0.135698, "index": 851, "trace": "/share/csc491006f25/traces_gz/namd_851B.trace.gz" },
+        { "weight": 0.110421, "index": 1907, "trace": "/share/csc491006f25/traces_gz/namd_1907B.trace.gz" },
+        { "weight": 0.109978, "index": 1276 },
+        { "weight": 0.103769, "index": 533 },
+        { "weight": 0.102439, "index": 1522 },
+        { "weight": 0.0922395, "index": 1 },
+        { "weight": 0.0682927, "index": 782 },
+        { "weight": 0.0501109, "index": 794 },
+        { "weight": 0.0452328, "index": 566 }
+      ]
+    },
+    "gobmk": {
+      "description": "Go game engine with alpha-beta search and heuristics. Heavy recursion, move generation, and transposition-table lookups over pointer-rich board structures. Highly branchy and data dependent with frequent mispredictions and indirect calls. Irregular memory with low spatial locality; temporal locality dominated by TT reuse. Classic stress for branch predictors and caches.",
+      "simpoints": [
+        { "weight": 0.201835, "index": 135, "trace": "/share/csc491006f25/traces_gz/gobmk_135B.trace.gz" },
+        { "weight": 0.201835, "index": 60, "trace": "/share/csc491006f25/traces_gz/gobmk_60B.trace.gz" },
+        { "weight": 0.178899, "index": 76, "trace": "/share/csc491006f25/traces_gz/gobmk_76B.trace.gz" },
+        { "weight": 0.169725, "index": 171 },
+        { "weight": 0.137615, "index": 22 },
+        { "weight": 0.110092, "index": 149 }
+      ]
+    },
+    "soplex": {
+      "description": "Linear programming (Simplex) on large sparse matrices/vectors. Sparse, indirect accesses via compressed storage; pointer chasing with low spatial locality and irregular strides. Control flow depends on pivot selection and degeneracy, creating unpredictable branches. Double-precision FP present but memory latency dominates; strong test for adaptive replacement.",
+      "simpoints": [
+        { "weight": 0.347561, "index": 66, "trace": "/share/csc491006f25/traces_gz/soplex_66B.trace.gz" },
+        { "weight": 0.185976, "index": 205, "trace": "/share/csc491006f25/traces_gz/soplex_205B.trace.gz" },
+        { "weight": 0.164634, "index": 217, "trace": "/share/csc491006f25/traces_gz/soplex_217B.trace.gz" },
+        { "weight": 0.140244, "index": 282 },
+        { "weight": 0.0762195, "index": 139 },
+        { "weight": 0.0609756, "index": 13 },
+        { "weight": 0.0121951, "index": 159 },
+        { "weight": 0.0121951, "index": 1 }
+      ]
+    },
+    "povray": {
+      "description": "Ray tracer traversing acceleration structures and intersecting primitives. Mix of FP-intensive kernels and control-heavy traversal with data-dependent branching. Rays have partial coherence, creating bursty locality on geometry; textures/materials add random reads. Moderate recursion/stack usage. Stresses BTB, branch predictor, and caches due to alternating coherent/incoherent phases.",
+      "simpoints": [
+        { "weight": 0.29989, "index": 437, "trace": "/share/csc491006f25/traces_gz/povray_437B.trace.gz" },
+        { "weight": 0.149945, "index": 711, "trace": "/share/csc491006f25/traces_gz/povray_711B.trace.gz" },
+        { "weight": 0.140022, "index": 250, "trace": "/share/csc491006f25/traces_gz/povray_250B.trace.gz" },
+        { "weight": 0.113561, "index": 819 },
+        { "weight": 0.0992282, "index": 122 },
+        { "weight": 0.0661521, "index": 889 },
+        { "weight": 0.061742, "index": 178 },
+        { "weight": 0.047409, "index": 34 },
+        { "weight": 0.0220507, "index": 51 }
+      ]
+    },
+    "calculix": {
+      "description": "Finite element analysis performing element assembly and sparse linear solves. Irregular indirect addressing in stiffness/mass assembly and sparse matrix ops; moderate temporal reuse in element-local buffers. Solvers (e.g., CG/GMRES) exhibit streaming vector operations with sparse gathers/scatters. Branching moderate; memory latency significant due to sparse patterns.",
+      "simpoints": [
+        { "weight": 0.555355, "index": 2670, "trace": "/share/csc491006f25/traces_gz/calculix_2670B.trace.gz" },
+        { "weight": 0.207185, "index": 2655, "trace": "/share/csc491006f25/traces_gz/calculix_2655B.trace.gz" },
+        { "weight": 0.0964754, "index": 3812, "trace": "/share/csc491006f25/traces_gz/calculix_3812B.trace.gz" },
+        { "weight": 0.0607772, "index": 3971 },
+        { "weight": 0.0386353, "index": 2585 },
+        { "weight": 0.0248531, "index": 1384 },
+        { "weight": 0.0167194, "index": 1827 }
+      ]
+    },
+    "hmmer": {
+      "description": "Profile HMM sequence analysis using dynamic programming (Viterbi/Forward). Tight integer loops over DP matrices with banding; high spatial locality across rows/columns and good cache reuse within tiles. Branches mostly predictable; some transforms (log/exp) appear in certain phases. Prefetch-friendly and amenable to SIMD; can be bandwidth bound with large models.",
+      "simpoints": [
+        { "weight": 0.317479, "index": 7, "trace": "/share/csc491006f25/traces_gz/hmmer_7B.trace.gz" },
+        { "weight": 0.243757, "index": 546, "trace": "/share/csc491006f25/traces_gz/hmmer_546B.trace.gz" },
+        { "weight": 0.198573, "index": 397, "trace": "/share/csc491006f25/traces_gz/hmmer_397B.trace.gz" },
+        { "weight": 0.134364, "index": 765 },
+        { "weight": 0.0570749, "index": 485 },
+        { "weight": 0.0356718, "index": 702 },
+        { "weight": 0.0118906, "index": 519 },
+        { "weight": 0.00118906, "index": 0 }
+      ]
+    },
+    "sjeng": {
+      "description": "Chess engine with alpha-beta search, quiescence, and heuristics. Deep recursion and highly branchy control with large misprediction rates. Irregular access to transposition tables and move lists; pointer-heavy board representation yields low spatial locality. Strong stress for BTB/branch predictor and last-level cache/TLB.",
+      "simpoints": [
+        { "weight": 0.225079, "index": 358, "trace": "/share/csc491006f25/traces_gz/sjeng_358B.trace.gz" },
+        { "weight": 0.217411, "index": 1966, "trace": "/share/csc491006f25/traces_gz/sjeng_1966B.trace.gz" },
+        { "weight": 0.201173, "index": 1109, "trace": "/share/csc491006f25/traces_gz/sjeng_1109B.trace.gz" },
+        { "weight": 0.136671, "index": 1223 },
+        { "weight": 0.126748, "index": 256 },
+        { "weight": 0.0663058, "index": 996 },
+        { "weight": 0.0266125, "index": 2166 }
+      ]
+    },
+    "GemsFDTD": {
+      "description": "Electromagnetic finite-difference time-domain on structured grids. Simple, regular 3D stencil updates with strong spatial locality and minimal branching. High FP throughput; memory bandwidth bound. Prefetchers perform well; limited temporal reuse beyond small neighborhoods.",
+      "simpoints": [
+        { "weight": 0.228906, "index": 109, "trace": "/share/csc491006f25/traces_gz/GemsFDTD_109B.trace.gz" },
+        { "weight": 0.16792, "index": 716, "trace": "/share/csc491006f25/traces_gz/GemsFDTD_716B.trace.gz" },
+        { "weight": 0.148705, "index": 712, "trace": "/share/csc491006f25/traces_gz/GemsFDTD_712B.trace.gz" },
+        { "weight": 0.140351, "index": 59 },
+        { "weight": 0.120301, "index": 118 },
+        { "weight": 0.0985798, "index": 127 },
+        { "weight": 0.0952381, "index": 777 }
+      ]
+    },
+    "libquantum": {
+      "description": "Quantum simulator manipulating large state vectors of complex amplitudes. Sequential sweeps with strided or gather access depending on gate; heavy bitwise operations to compute target masks. Low branch entropy; working set often exceeds caches, creating LLC/TLB pressure. Prefetch-friendly for sequential parts; some gate patterns induce sparse touches.",
+      "simpoints": [
+        { "weight": 0.220129, "index": 1210, "trace": "/share/csc491006f25/traces_gz/libquantum_1210B.trace.gz" },
+        { "weight": 0.204521, "index": 1735, "trace": "/share/csc491006f25/traces_gz/libquantum_1735B.trace.gz" },
+        { "weight": 0.203983, "index": 964, "trace": "/share/csc491006f25/traces_gz/libquantum_964B.trace.gz" },
+        { "weight": 0.182454, "index": 1146 },
+        { "weight": 0.108181, "index": 1592 },
+        { "weight": 0.0527449, "index": 630 },
+        { "weight": 0.0156082, "index": 212 },
+        { "weight": 0.0123789, "index": 1829 }
+      ]
+    },
+    "h264ref": {
+      "description": "H.264/AVC reference encoder. Alternates between compute-heavy pixel kernels (SAD, DCT/IDCT) with regular, block-structured access and control-heavy mode decisions with data-dependent branching. Strong spatial locality within blocks; moderate working sets that fit in upper caches for hot kernels. Branch prediction stressed in mode search and entropy coding paths.",
+      "simpoints": [
+        { "weight": 0.359551, "index": 273, "trace": "/share/csc491006f25/traces_gz/h264ref_273B.trace.gz" },
+        { "weight": 0.21573, "index": 351, "trace": "/share/csc491006f25/traces_gz/h264ref_351B.trace.gz" },
+        { "weight": 0.168539, "index": 178, "trace": "/share/csc491006f25/traces_gz/h264ref_178B.trace.gz" },
+        { "weight": 0.148315, "index": 373 },
+        { "weight": 0.103371, "index": 255 },
+        { "weight": 0.00449438, "index": 0 }
+      ]
+    },
+    "tonto": {
+      "description": "Quantum chemistry focusing on integral generation and SCF. Double-precision FP loops with tiled dense algebra intermixed with irregular shell-pair iteration. Locality varies by kernel; moderate branching. Phases between compute-bound matrix ops and memory-bound integral lists exercise cache replacement and prefetchers.",
+      "simpoints": [
+        { "weight": 0.269155, "index": 2834, "trace": "/share/csc491006f25/traces_gz/tonto_2834B.trace.gz" },
+        { "weight": 0.205746, "index": 2049, "trace": "/share/csc491006f25/traces_gz/tonto_2049B.trace.gz" },
+        { "weight": 0.137715, "index": 422, "trace": "/share/csc491006f25/traces_gz/tonto_422B.trace.gz" },
+        { "weight": 0.116909, "index": 1131 },
+        { "weight": 0.107001, "index": 1196 },
+        { "weight": 0.0957728, "index": 459 },
+        { "weight": 0.0634082, "index": 2860 },
+        { "weight": 0.00429326, "index": 440 }
+      ]
+    },
+    "lbm": {
+      "description": "Lattice-Boltzmann Method for fluid dynamics with stencil-based updates on 3D grids. Dense, regular memory access with high spatial locality and limited temporal reuse. Large working sets and repetitive neighbor accesses stress bandwidth; prefetch alignment matters. Deterministic access strides expose weaknesses in replacement that fails to retain blocks until reuse.",
+      "simpoints": [
+        { "weight": 0.583797, "index": 94, "trace": "/share/csc491006f25/traces_gz/lbm_94B.trace.gz" },
+        { "weight": 0.375695, "index": 1004, "trace": "/share/csc491006f25/traces_gz/lbm_1004B.trace.gz" },
+        { "weight": 0.0349484, "index": 564, "trace": "/share/csc491006f25/traces_gz/lbm_564B.trace.gz" },
+        { "weight": 0.00555997, "index": 1074 }
+      ]
+    },
+    "omnetpp": {
+      "description": "Discrete-event network simulator with complex object-oriented structures. Heavy dynamic memory allocation, small objects, pointer dereferencing, and virtual calls. Access patterns exhibit low spatial/temporal locality; control flow highly unpredictable. Demanding workload for branch predictors and caches that rely on stable reuse signals.",
+      "simpoints": [
+        { "weight": 0.954463, "index": 340, "trace": "/share/csc491006f25/traces_gz/omnetpp_340B.trace.gz" },
+        { "weight": 0.0309654, "index": 17, "trace": "/share/csc491006f25/traces_gz/omnetpp_17B.trace.gz" },
+        { "weight": 0.010929, "index": 4, "trace": "/share/csc491006f25/traces_gz/omnetpp_4B.trace.gz" },
+        { "weight": 0.00364299, "index": 5 }
+      ]
+    },
+    "astar": {
+      "description": "A* pathfinding on large maps. Deeply nested control flow with frequent branching and speculative execution driven by unpredictable search decisions. Memory access is moderately sparse with irregular strides and limited reuse (open/closed lists, grids). Moderate trace size with limited temporal locality; strong stress for branch prediction and ILP; replacement policies must avoid pollution from control-dominated paths.",
+      "simpoints": [
+        { "weight": 0.452174, "index": 163, "trace": "/share/csc491006f25/traces_gz/astar_163B.trace.gz" },
+        { "weight": 0.22029, "index": 313, "trace": "/share/csc491006f25/traces_gz/astar_313B.trace.gz" },
+        { "weight": 0.162319, "index": 23, "trace": "/share/csc491006f25/traces_gz/astar_23B.trace.gz" },
+        { "weight": 0.127536, "index": 252 },
+        { "weight": 0.0231884, "index": 276 },
+        { "weight": 0.0144928, "index": 0 }
+      ]
+    },
+    "wrf": {
+      "description": "Weather Research and Forecasting model with multiple physics and dynamics modules. Large structured grids; dynamics use stencil-like updates (regular, bandwidth-bound), while physics parameterizations add branchy, data-dependent control and table lookups. Very large working set with pronounced phase behavior; significant I/D-TLB pressure.",
+      "simpoints": [
+        { "weight": 0.35202, "index": 1212, "trace": "/share/csc491006f25/traces_gz/wrf_1212B.trace.gz" },
+        { "weight": 0.123232, "index": 1650, "trace": "/share/csc491006f25/traces_gz/wrf_1650B.trace.gz" },
+        { "weight": 0.122222, "index": 1228, "trace": "/share/csc491006f25/traces_gz/wrf_1228B.trace.gz" },
+        { "weight": 0.118687, "index": 1979 },
+        { "weight": 0.110606, "index": 144 },
+        { "weight": 0.0813131, "index": 862 },
+        { "weight": 0.0484848, "index": 1898 },
+        { "weight": 0.0434343, "index": 86 }
+      ]
+    },
+    "sphinx3": {
+      "description": "Speech recognition using HMMs with Viterbi beam search. Inner loops compute likelihoods over acoustic codebooks and state transitions; integer/FP mix. Accesses to model parameters are semi-random and sparse with modest reuse; control flow depends on pruning thresholds leading to irregular branching. Cache behavior dominated by read-mostly model tables.",
+      "simpoints": [
+        { "weight": 0.222623, "index": 2520, "trace": "/share/csc491006f25/traces_gz/sphinx3_2520B.trace.gz" },
+        { "weight": 0.175692, "index": 1339, "trace": "/share/csc491006f25/traces_gz/sphinx3_1339B.trace.gz" },
+        { "weight": 0.135078, "index": 883, "trace": "/share/csc491006f25/traces_gz/sphinx3_883B.trace.gz" },
+        { "weight": 0.116125, "index": 1200 },
+        { "weight": 0.108905, "index": 348 },
+        { "weight": 0.0875451, "index": 1142 },
+        { "weight": 0.0788207, "index": 201 },
+        { "weight": 0.0752106, "index": 588 }
+      ]
+    },
+    "xalancbmk": {
+      "description": "XSLT processor transforming XML via DOM. Heavy use of pointer-rich trees, hash maps, and string manipulation with virtual dispatch. Indirect, branchy control flow; poor spatial locality with frequent cache/TLB misses on small objects. Large instruction footprint across interpreter/engine layers. Good stress for branch prediction and caches.",
+      "simpoints": [
+        { "weight": 0.346578, "index": 748, "trace": "/share/csc491006f25/traces_gz/xalancbmk_748B.trace.gz" },
+        { "weight": 0.250552, "index": 768, "trace": "/share/csc491006f25/traces_gz/xalancbmk_768B.trace.gz" },
+        { "weight": 0.188742, "index": 99, "trace": "/share/csc491006f25/traces_gz/xalancbmk_99B.trace.gz" },
+        { "weight": 0.089404, "index": 420 },
+        { "weight": 0.0871965, "index": 31 },
+        { "weight": 0.0320088, "index": 9 },
+        { "weight": 0.00551876, "index": 599 }
+      ]
+    }
+  }
+}

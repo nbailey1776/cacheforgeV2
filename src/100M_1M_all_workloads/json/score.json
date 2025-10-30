@@ -1,0 +1,50 @@
+{
+  "LRU": {
+    "ipc": 0.4792976767263991,
+    "total_hit_rate": 0.5290016656085308,
+    "load_hit_rate": 0.43989385664788005,
+    "rfo_hit_rate": 0.4031428091948834,
+    "prefetch_hit_rate": 0.3807228454507698,
+    "writeback_hit_rate": 0.9992243453859687
+  },
+  "Hawkeye": {
+    "ipc": 0.4877837746190219,
+    "total_hit_rate": 0.49656259757383764,
+    "load_hit_rate": 0.47857779784139765,
+    "rfo_hit_rate": 0.4837845618838917,
+    "prefetch_hit_rate": 0.40254324870782293,
+    "writeback_hit_rate": 0.7443600849824207
+  },
+  "Less is More": {
+    "ipc": 0.48422795533102325,
+    "total_hit_rate": 0.39005358585641475,
+    "load_hit_rate": 0.44676805366125055,
+    "rfo_hit_rate": 0.4738558405568505,
+    "prefetch_hit_rate": 0.21527486616742172,
+    "writeback_hit_rate": 0.6484586386947266
+  },
+  "Multiperspective": {
+    "ipc": 0.4880246071114525,
+    "total_hit_rate": 0.38905341549387495,
+    "load_hit_rate": 0.38806087938006506,
+    "rfo_hit_rate": 0.45353232653968595,
+    "prefetch_hit_rate": 0.33301563720001315,
+    "writeback_hit_rate": 0.5223523175035054
+  },
+  "Reordering-based Cache Replacement": {
+    "ipc": 0.4855937904125349,
+    "total_hit_rate": 0.4934497836272452,
+    "load_hit_rate": 0.45907913192068833,
+    "rfo_hit_rate": 0.461445310061661,
+    "prefetch_hit_rate": 0.4109516162888963,
+    "writeback_hit_rate": 0.7628382660089414
+  },
+  "Ship++": {
+    "ipc": 0.4917410942423677,
+    "total_hit_rate": 0.4732632476576726,
+    "load_hit_rate": 0.48073857486143573,
+    "rfo_hit_rate": 0.4891051228074847,
+    "prefetch_hit_rate": 0.3823207625607156,
+    "writeback_hit_rate": 0.6949381145673703
+  }
+}

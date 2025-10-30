@@ -1,0 +1,121 @@
+[+] Compiling policy: LRU
+[+] Compiling policy: Hawkeye
+[+] Compiling policy: Less is More
+[+] Compiling policy: Multiperspective
+[+] Compiling policy: Reordering-based Cache Replacement
+[+] Compiling policy: Ship++
+[+] Running 60 tasks with 60 workers...
+  progress: 10/60
+  progress: 20/60
+  progress: 30/60
+  progress: 40/60
+  progress: 50/60
+  progress: 60/60
+
+[Summary] Overall averages across workloads per policy:
+  LRU: IPC=0.4016, TOTAL=0.4022, LOAD=0.3081, RFO=0.2469, PREF=0.2115, WB=0.9998
+  Hawkeye: IPC=0.4131, TOTAL=0.3369, LOAD=0.2956, RFO=0.2828, PREF=0.2058, WB=0.6969
+  Less is More: IPC=0.4096, TOTAL=0.2662, LOAD=0.2340, RFO=0.3310, PREF=0.1049, WB=0.5322
+  Multiperspective: IPC=0.4129, TOTAL=0.2512, LOAD=0.2176, RFO=0.2905, PREF=0.1496, WB=0.4544
+  Reordering-based Cache Replacement: IPC=0.4068, TOTAL=0.3235, LOAD=0.2994, RFO=0.2551, PREF=0.2271, WB=0.6864
+  Ship++: IPC=0.4120, TOTAL=0.2965, LOAD=0.2977, RFO=0.2574, PREF=0.1899, WB=0.6176
+Inserted workloads and policy data into the database.
+
+Top 6 policies by SCORE for workload: ALL
+1. Hawkeye  SCORE=0.413081
+   IPC=0.413081  TOTAL=0.336904  LOAD=0.295600  RFO=0.282776  PREF=0.205781  WB=0.696920
+   Score=0.413081 (IPC)
+   Storage=31.80 KB (Baseline Policy)
+   Hawkeye is a predictive replacement policy that leverages Belady's MIN algorithm as an oracle during training phases. It classifies memory accesses as cache-friendly or cache-averse using past reuse behavior. Hawkeye tracks the hit/miss patterns of PCs and predicts future reuse, evicting lines unlikely to be reused. This learned policy often outperforms heuristics in workloads with high variance in reuse patterns.
+   ../ChampSim_CRC2/champ_repl_pol/hawkeye_final.cc
+
+2. Multiperspective  SCORE=0.412908
+   IPC=0.412908  TOTAL=0.251170  LOAD=0.217609  RFO=0.290493  PREF=0.149649  WB=0.454362
+   Score=0.412908 (IPC)
+   Storage=29.75 KB (Baseline Policy)
+   Multiperspective replacement integrates multiple heuristics—temporal (recency), spatial (block adjacency), and frequency (access counts)—to make informed eviction decisions. It balances short-term reuse with longer-term utility predictions, offering adaptability across diverse workloads. This hybrid strategy is especially useful in mixed compute and memory-intensive applications.
+   ../ChampSim_CRC2/champ_repl_pol/dancrc2.cc
+
+3. Ship++  SCORE=0.412049
+   IPC=0.412049  TOTAL=0.296522  LOAD=0.297711  RFO=0.257357  PREF=0.189905  WB=0.617600
+   Score=0.412049 (IPC)
+   Storage=20.00 KB (Baseline Policy)
+   SHiP++ (Signature-based Hit Predictor) is an enhancement over the SHiP policy, which uses PC-based signatures and outcome history to track line usefulness. SHiP++ incorporates refined predictors, decay mechanisms, and hybrid reuse classification to better handle pathological cases (e.g., thrashing). It provides strong performance across workloads with dynamic and complex reuse patterns.
+   ../ChampSim_CRC2/champ_repl_pol/ship++.cc
+
+4. Less is More  SCORE=0.409603
+   IPC=0.409603  TOTAL=0.266153  LOAD=0.233976  RFO=0.331044  PREF=0.104941  WB=0.532243
+   Score=0.409603 (IPC)
+   Storage=31.20 KB (Baseline Policy)
+   The Less is More (LIME) policy maintains a smaller but more predictable working set in cache by selectively caching only highly reusable data. It introduces filters or confidence thresholds to reduce cache pollution, especially effective in workloads with sparse reuse or high noise. By avoiding over-commitment, it reduces thrashing and improves effective cache utilization in irregular access patterns.
+   ../ChampSim_CRC2/champ_repl_pol/lime.cc
+
+5. Reordering-based Cache Replacement  SCORE=0.406808
+   IPC=0.406808  TOTAL=0.323469  LOAD=0.299411  RFO=0.255146  PREF=0.227057  WB=0.686354
+   Score=0.406808 (IPC)
+   Storage=31.88 KB (Baseline Policy)
+   This policy reorders memory accesses to increase temporal locality before they reach the cache. By dynamically reshaping the access stream (e.g., via scheduling queues or address clustering), it reduces conflict misses and enhances reuse. The effectiveness is tied to how well reordering aligns with the underlying data reuse patterns of the workload.
+   ../ChampSim_CRC2/champ_repl_pol/red.cc
+
+6. Frequency‑Aware LRU (FALRU)  SCORE=0.404527
+   IPC=0.404527  TOTAL=0.247396  LOAD=0.208652  RFO=0.273661  PREF=0.185517  WB=0.517422
+   Score=0.404527 (IPC)
+   Storage=36.00 KB
+   FALRU augments the classic LRU stack with a lightweight 4‑bit frequency counter per cache line. On every access the counter is incremented (capped at 15) and the line is promoted to MRU, while the LRU order is maintained. When a victim is needed, the line with the lowest frequency is chosen; if several lines share the same minimum frequency, the one that is LRU in the stack is evicted. This design gives preference to frequently reused blocks while still protecting recently accessed data, offering improved IPC on workloads with a mix of short‑term and long‑term reuse patterns.
+   ../ChampSim_CRC2/new_policies/experiment_000/000_frequency_aware_lru__falru___v0.cc
+
+
+------------------------------------------------------------
+Sender: LSF System <lsfadmin@n0388>
+Subject: Job 44050: <#!/bin/bash;#BSUB -n 60;#BSUB -R "span[hosts=1]";#BSUB -W 2:00;#BSUB -o ../logs/%J.out;#BSUB -e ../logs/%J.err;#BSUB -R "rusage[mem=4.00/task]";  source ~/.bashrc;conda activate /share/csc491006f25/conda_env/HW1_env/; python3 DB_Connection.py> in cluster <Hazel> Done
+
+Job <#!/bin/bash;#BSUB -n 60;#BSUB -R "span[hosts=1]";#BSUB -W 2:00;#BSUB -o ../logs/%J.out;#BSUB -e ../logs/%J.err;#BSUB -R "rusage[mem=4.00/task]";  source ~/.bashrc;conda activate /share/csc491006f25/conda_env/HW1_env/; python3 DB_Connection.py> was submitted from host <login02.hpc.ncsu.edu> by user <aghanba2> in cluster <Hazel> at Fri Oct 10 22:20:40 2025
+Job was executed on host(s) <60*n0388>, in queue <short>, as user <aghanba2> in cluster <Hazel> at Fri Oct 10 22:20:42 2025
+</home/aghanba2> was used as the home directory.
+</share/csc491006f25/CacheForge/src> was used as the working directory.
+Started at Fri Oct 10 22:20:42 2025
+Terminated at Fri Oct 10 22:27:09 2025
+Results reported at Fri Oct 10 22:27:09 2025
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -n 60
+#BSUB -R "span[hosts=1]"
+#BSUB -W 2:00
+#BSUB -o ../logs/%J.out
+#BSUB -e ../logs/%J.err
+#BSUB -R "rusage[mem=4.00/task]"
+
+
+source ~/.bashrc
+conda activate /share/csc491006f25/conda_env/HW1_env/
+
+python3 DB_Connection.py
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   16094.00 sec.
+    Max Memory :                                 1 GB
+    Average Memory :                             0.53 GB
+    Total Requested Memory :                     240.00 GB
+    Delta Memory :                               239.00 GB
+    Max Swap :                                   -
+    Max Processes :                              184
+    Max Threads :                                187
+    Run time :                                   390 sec.
+    Turnaround time :                            389 sec.
+
+The output (if any) is above this job summary.
+
+
+
+PS:
+
+Read file <../logs/44050.err> for stderr output of this job.
+
